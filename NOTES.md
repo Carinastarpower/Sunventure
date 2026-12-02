@@ -42,7 +42,7 @@ To test the production-shaped web bundle locally, run `npx expo export -p web` a
 - AI questions use simple everyday things the user is likely to know, such as how they feel or when they have energy. They avoid hard facts, exact numbers, specialist knowledge, difficult memory, and questions that may be unknown to the user.
 - Background music uses the piano-only track “Elementary” by Scott Buckley. It is licensed CC BY 4.0; keep the creator credit and source link when publishing: https://www.scottbuckley.com.au/library/elementary
 - New reminders start at `00:00`. Expo Go schedules a local phone notification; the website downloads a calendar reminder file that can be opened to add it to the user's calendar.
-- After setting a reminder, the user can cancel it. Expo Go cancels the scheduled phone notification; the website downloads a calendar cancellation file with the same event ID.
+- After setting a reminder, the user can cancel it at any time from the result screen. Expo Go cancels the scheduled phone notification; the website downloads a calendar cancellation file with the same event ID, which the user opens to remove the event from their calendar. The cancel button is protected from duplicate clicks.
 - Added local phone storage and a back button on each step.
 - Added the computer-only Node helper. It calls server-only `getKey()`, sends the full `BRIEF.md` instructions to OpenAI, and never puts the key in the app.
 - Added Expo web support, the full-screen website layout, the Vercel AI function, and Vercel's single-page-app rewrite configuration.

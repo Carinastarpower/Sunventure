@@ -360,6 +360,7 @@ export default function App() {
   const [reminderCancelled, setReminderCancelled] = useState(false);
   const [reminderId, setReminderId] = useState("");
   const [scheduledReminderTime, setScheduledReminderTime] = useState(null);
+  const [isCancellingReminder, setIsCancellingReminder] = useState(false);
   const [isThinking, setIsThinking] = useState(false);
   const [webTimeText, setWebTimeText] = useState(formatTimeInput(createDefaultTime()));
   const music = useAudioPlaylist({ sources: [SOFT_MUSIC_SOURCE], loop: "single" });
@@ -565,7 +566,8 @@ export default function App() {
   }
 
   async function cancelReminder() {
-    if (!reminderSet || !reminderId || !scheduledReminderTime) return;
+    if (isCancellingReminder || !reminderSet || !reminderId || !scheduledReminderTime) return;
+    setIsCancellingReminder(true);
     try {
       if (Platform.OS === "web") {
         downloadCalendarCancellation(selectedActivity.title, scheduledReminderTime, reminderId);
@@ -578,6 +580,8 @@ export default function App() {
       setScheduledReminderTime(null);
     } catch {
       Alert.alert(t.answerErrorTitle, Platform.OS === "web" ? t.webError : t.nativeAnswerError);
+    } finally {
+      setIsCancellingReminder(false);
     }
   }
 
@@ -737,7 +741,7 @@ export default function App() {
               </Pressable>
               <Text style={styles.smallNote}>{reminderSet ? reminderMessage : reminderCancelled ? cancelledMessage : t.chooseActivity}</Text>
               {reminderSet && (
-                <Pressable style={styles.secondaryButton} onPress={cancelReminder}>
+                <Pressable disabled={isCancellingReminder} style={[styles.secondaryButton, isCancellingReminder && styles.disabled]} onPress={cancelReminder}>
                   <Text style={styles.secondaryText}>{t.cancelReminder}</Text>
                 </Pressable>
               )}
